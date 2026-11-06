@@ -10,6 +10,12 @@ const ServerEnv = z.object({
   AI_PRIMARY_PROVIDER: z.enum(["deepseek", "meta", "mock"]).default("deepseek"),
   AI_FALLBACK_PROVIDER: z.enum(["deepseek", "meta", "mock", "none"]).default("meta"),
   AI_DAILY_BUDGET_USD: z.coerce.number().positive().default(2),
+  AI_META_DAILY_BUDGET_USD: z.coerce.number().positive().default(5),
+  /** Relèvement d'un seul jour, « AAAA-MM-JJ:montant » (heure de Paris). Vide : aucun. */
+  AI_BUDGET_BOOST: z
+    .string()
+    .regex(/^(\d{4}-\d{2}-\d{2}:\d+(\.\d+)?)?$/)
+    .optional(),
   DEEPSEEK_API_KEY: z.string().optional(),
   DEEPSEEK_BASE_URL: z.url().default("https://api.deepseek.com"),
   DEEPSEEK_MODEL: z.string().default("deepseek-v4-pro"),

@@ -22,7 +22,9 @@ export default async function DocumentPage({ params }: PageProps<"/documents/[id
   const { supabase } = await requireUser();
   const { data: doc } = await supabase
     .from("documents")
-    .select("id, title, status, error_message, kind, page_count, filename, estimated_cost_usd, subject_id, subjects(name, slug)")
+    .select(
+      "id, title, status, error_message, kind, page_count, filename, estimated_cost_usd, subject_id, subjects(name, slug)",
+    )
     .eq("id", id)
     .maybeSingle();
   if (!doc) notFound();

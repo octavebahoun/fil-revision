@@ -99,7 +99,13 @@ if (wait) {
   const { supabaseAiStore, readProviderPreference } = await import("../src/lib/ai/server");
   const e = process.env;
   // Même règle que l'app : le fournisseur choisi dans Réglages (Meta par défaut), l'autre en secours.
-  const ai = new PreferenceRouter(e as Record<string, string>, supabaseAiStore, Number(e.AI_DAILY_BUDGET_USD ?? 2), readProviderPreference);
+  const { dailyBudgetUsd } = await import("../src/lib/ai/budget");
+  const ai = new PreferenceRouter(
+    e as Record<string, string>,
+    supabaseAiStore,
+    (p) => dailyBudgetUsd(p, e as Record<string, string>),
+    readProviderPreference,
+  );
   const { jobConfigFromEnv } = await import("../src/lib/jobs/types");
   const ctx = { db: db as never, ai, now: () => new Date(), config: jobConfigFromEnv(e) };
   console.log(`\nTraitement (fournisseur principal : ${await ai.preferenceOf(user.id)})…`);

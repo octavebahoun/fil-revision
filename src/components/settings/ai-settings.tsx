@@ -36,8 +36,8 @@ export function AiSettings() {
         </div>
       </fieldset>
       <p className="text-sm text-muted-foreground">
-        S&apos;il ne répond pas, l&apos;autre prend le relais. Le changement s&apos;applique en moins d&apos;une minute, y compris
-        aux cours en préparation.
+        S&apos;il ne répond pas, l&apos;autre prend le relais. Le changement s&apos;applique en moins d&apos;une minute,
+        y compris aux cours en préparation.
       </p>
     </section>
   );

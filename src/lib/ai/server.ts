@@ -5,6 +5,7 @@ import { log } from "@/lib/log";
 import { parseSettings } from "@/lib/settings";
 import type { ProviderName } from "./providers";
 import { PreferenceRouter, type AiGenerator } from "./preference";
+import { dailyBudgetUsd } from "./budget";
 import type { AiStore } from "./router";
 
 /** Début de la journée à Paris, en ISO (le budget se remet à zéro à minuit, heure locale). */
@@ -90,7 +91,7 @@ let router: PreferenceRouter | null = null;
 export function getAiRouter(): AiGenerator {
   if (router) return router;
   const e = env();
-  router = new PreferenceRouter(e, supabaseAiStore, e.AI_DAILY_BUDGET_USD, readProviderPreference);
+  router = new PreferenceRouter(e, supabaseAiStore, (p) => dailyBudgetUsd(p, e), readProviderPreference);
   return router;
 }
 

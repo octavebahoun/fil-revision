@@ -12,22 +12,25 @@ export interface AiGenerator {
  * (Meta par défaut, DeepSeek en secours, ou l'inverse). Le choix est relu au plus toutes les 60 s.
  */
 export class PreferenceRouter implements AiGenerator {
-  private routers = new Map<ProviderName, AiRouter>();
+  private routers = new Map<string, AiRouter>();
   private cache = new Map<string, { value: ProviderName; at: number }>();
 
   constructor(
     private readonly env: AiEnv,
     private readonly store: AiStore,
-    private readonly dailyBudgetUsd: number,
+    /** Plafond du jour selon le fournisseur préféré (relu à chaque appel : un relèvement d'un jour expire seul). */
+    private readonly budgetFor: (provider: ProviderName) => number,
     private readonly readPreference: (userId: string) => Promise<ProviderName | null>,
     private readonly ttlMs = 60_000,
   ) {}
 
   routerFor(preferred: ProviderName): AiRouter {
-    let r = this.routers.get(preferred);
+    const budget = this.budgetFor(preferred);
+    const key = `${preferred}:${budget}`;
+    let r = this.routers.get(key);
     if (!r) {
-      r = new AiRouter(buildProvidersFor(preferred, this.env), this.store, this.dailyBudgetUsd);
-      this.routers.set(preferred, r);
+      r = new AiRouter(buildProvidersFor(preferred, this.env), this.store, budget);
+      this.routers.set(key, r);
     }
     return r;
   }
@@ -49,7 +52,7 @@ export class PreferenceRouter implements AiGenerator {
     return this.routerFor(await this.preferenceOf(opts.userId)).generate(opts);
   }
 
-  remainingBudgetUsd(userId: string): Promise<number> {
-    return this.routerFor("meta").remainingBudgetUsd(userId);
+  async remainingBudgetUsd(userId: string): Promise<number> {
+    return this.routerFor(await this.preferenceOf(userId)).remainingBudgetUsd(userId);
   }
 }

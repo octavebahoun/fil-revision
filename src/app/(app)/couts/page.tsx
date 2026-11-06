@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Coins } from "lucide-react";
 import { requireUser } from "@/lib/auth/session";
 import { env } from "@/lib/env";
-import { startOfParisDay } from "@/lib/ai/server";
+import { readProviderPreference, startOfParisDay } from "@/lib/ai/server";
+import { dailyBudgetUsd } from "@/lib/ai/budget";
 import { formatUsd } from "@/lib/ai/estimate";
 import { PageHeader } from "@/components/common/page-header";
 import { ProgressBar } from "@/components/common/progress-bar";
@@ -30,8 +31,8 @@ const PURPOSE: Record<string, string> = {
 };
 
 export default async function CoutsPage() {
-  const { supabase } = await requireUser();
-  const budget = env().AI_DAILY_BUDGET_USD;
+  const { supabase, user } = await requireUser();
+  const budget = dailyBudgetUsd((await readProviderPreference(user.id)) ?? "meta", env());
   const dayStart = startOfParisDay();
   const monthStart = daysAgoIso(30);
   const [{ data: today }, { data: month }, { data: recent }] = await Promise.all([
