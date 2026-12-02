@@ -11,6 +11,7 @@ export type Purpose =
   | "exercise_guide"
   | "exercise_feedback"
   | "mindmap"
+  | "illustration"
   | "code_exercise"
   | "probe";
 

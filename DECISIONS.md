@@ -58,3 +58,12 @@ Chaque choix, avec sa raison en une ou deux lignes. Les plus récentes en bas de
 - **Compte de production** créé par l'API admin (confirmé, mot de passe aléatoire jamais stocké) : l'utilisateur choisit son mot de passe via « Mot de passe oublié ».
 - **Tests contre la prod** : `TEST_TARGET=prod` (RLS) et `E2E_BASE_URL` (Playwright) utilisent des comptes temporaires, supprimés après ; la liste blanche est resynchronisée.
 - **E2E sans limitation de débit** (toutes les connexions viennent de la même IP) ; la limitation est couverte par les tests d'intégration.
+
+## v2 — Schémas dessinés à la main (2026-12-02)
+- **Schéma = données, pas image** : l'IA (texte) produit une structure (étapes, cycle, arbre, comparaison, carte) validée par Zod ; l'app la dessine. Pas d'image générée : texte inventé impossible à vérifier, coût plus élevé, illisible pour un lecteur d'écran.
+- **Trait « à main levée » codé maison** (`src/lib/illustration/sketch.ts`, graine déterministe) : l'installation de roughjs a été refusée ; le dessin ne bouge jamais d'un affichage à l'autre.
+- **Remplissages pleins et doux, jamais de hachures** : les motifs rayés contrastés sont à éviter (sensibilité aux motifs).
+- **Texte = vrai texte HTML** dans la police de lecture choisie (Atkinson / OpenDyslexic), pas une police manuscrite : lisibilité d'abord ; seuls les traits sont dessinés.
+- **À la demande, puis gardé** (table `illustrations`, une ligne par notion) : rien n'est généré en masse, pas de coût sur les 485 notions. « Redessiner » force un nouveau dessin.
+- **Anti-invention déterministe** : citation exacte + chiffres, sigles et noms propres présents dans le cours (début de libellé : seuls les noms à majuscule interne, ex. « PostgreSQL », sont contrôlés, sinon « Envoyer » serait pris pour un nom propre).
+- **« Me tester »** : chaque élément est caché derrière « Montrer » (rappel actif) ; le focus passe au contenu révélé. Couleur / noir et blanc mémorisé sur l'appareil (localStorage, repli en mémoire).

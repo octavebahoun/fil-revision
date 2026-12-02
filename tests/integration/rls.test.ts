@@ -104,6 +104,14 @@ beforeAll(async () => {
     .single();
   expect(rev.error).toBeNull();
 
+  const illu = await c
+    .from("illustrations")
+    .insert({ notion_id: ids.notion, spec: { kind: "etapes" }, provider: "mock" })
+    .select()
+    .single();
+  expect(illu.error).toBeNull();
+  ids.illustration = illu.data!.id;
+
   const park = await c.from("parking").insert({ text: "idée A" }).select().single();
   expect(park.error).toBeNull();
   ids.parking = park.data!.id;
@@ -143,6 +151,7 @@ const TABLES: Array<[string, string, string]> = [
   ["reviews", "id", "review"],
   ["parking", "id", "parking"],
   ["jobs", "id", "job"],
+  ["illustrations", "id", "illustration"],
 ];
 
 describe("RLS : isolation entre utilisateurs", () => {
@@ -198,6 +207,10 @@ describe("RLS : isolation entre utilisateurs", () => {
     expect(r1.error).not.toBeNull();
     const r2 = await b.client.from("card_states").insert({ card_id: ids.card! });
     expect(r2.error).not.toBeNull();
+    const r4 = await b.client
+      .from("illustrations")
+      .insert({ notion_id: ids.notion!, spec: { kind: "etapes" }, provider: "mock" });
+    expect(r4.error).not.toBeNull();
     const r3 = await b.client
       .from("reviews")
       .insert({ id: randomUUID(), card_id: ids.card!, outcome: "absent", reviewed_at: new Date().toISOString() });

@@ -64,6 +64,24 @@ test("écrans de l'application", async ({ page }) => {
       exam_date: new Date(Date.now() + 10 * 86_400_000).toISOString().slice(0, 10),
     });
     await db.from("parking").insert({ user_id: user.id, text: "Revoir les jointures" });
+    // Schéma déjà dessiné (le cas « pas encore de schéma » est audité sur la 2e notion).
+    await db.from("illustrations").insert({
+      user_id: user.id,
+      notion_id: deck.notions[0],
+      provider: "mock",
+      spec: {
+        kind: "carte",
+        title: "Clé primaire",
+        takeaway: "Une clé primaire identifie chaque ligne.",
+        center: "Clé primaire",
+        links: [
+          { relation: "identifie", target: "Chaque ligne", detail: "De façon unique." },
+          { relation: "interdit", target: "La valeur nulle" },
+        ],
+        sourceQuote: "Une clé primaire identifie de façon unique chaque ligne.",
+        sourcePages: [1],
+      },
+    });
     const { data: code } = await db
       .from("cards")
       .insert({
@@ -100,6 +118,8 @@ test("écrans de l'application", async ({ page }) => {
       ["/reviser", "reviser"],
       ["/tuteur", "tuteur"],
       [`/feynman/${deck.notions[0]}`, "feynman"],
+      [`/schema/${deck.notions[0]}`, "schema"],
+      [`/schema/${deck.notions[1]}`, "schema-vide"],
       ["/examens", "examens"],
       [`/examens/blanc?matiere=${slug}`, "examen-blanc"],
       ["/pensees", "pensees"],

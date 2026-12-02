@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MessageCircleQuestion, PenLine, Play } from "lucide-react";
+import { MessageCircleQuestion, PenLine, PencilRuler, Play } from "lucide-react";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth/session";
 import { FicheContent } from "@/lib/content/schemas";
@@ -80,6 +80,12 @@ export default async function NotionPage({ params }: PageProps<"/notions/[id]">)
           className="flex min-h-12 items-center gap-3 rounded-2xl px-3 hover:bg-muted"
         >
           <PenLine className="size-5 text-primary" aria-hidden="true" /> Je l&apos;explique avec mes mots
+        </Link>
+        <Link
+          href={`/schema/${notion.id}`}
+          className="flex min-h-12 items-center gap-3 rounded-2xl px-3 hover:bg-muted"
+        >
+          <PencilRuler className="size-5 text-primary" aria-hidden="true" /> Voir en schéma
         </Link>
         {codeLanguage ? <StartCode notionId={notion.id} /> : null}
       </nav>

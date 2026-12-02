@@ -27,6 +27,7 @@ const PURPOSE: Record<string, string> = {
   exercise_guide: "Aide aux exercices",
   exercise_feedback: "Retour sur exercice",
   mindmap: "Carte mentale",
+  illustration: "Schémas",
   code_exercise: "Exercices de code",
 };
 

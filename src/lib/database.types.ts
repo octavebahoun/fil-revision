@@ -223,6 +223,26 @@ isOneToOne: false
       referencedColumns: ["id","user_id"]
     }
                   ]
+                },"illustrations": {
+                  Row: {
+                    "created_at": string,"id": string,"notion_id": string,"provider": string,"spec": NonNullable<Json>,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"notion_id": string,"provider": string,"spec": NonNullable<Json>,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"notion_id"?: string,"provider"?: string,"spec"?: NonNullable<Json>,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "illustrations_notion_id_user_id_fkey"
+      columns: ["notion_id","user_id"]
+isOneToOne: false
+      referencedRelation: "notions"
+      referencedColumns: ["id","user_id"]
+    }
+                  ]
                 },"jobs": {
                   Row: {
                     "attempts": number,"created_at": string,"dedupe_key": string | null,"id": string,"last_error": string | null,"locked_until": string | null,"max_attempts": number,"payload": NonNullable<Json>,"progress": number,"run_after": string,"status": string,"step": string,"total": number,"type": string,"updated_at": string,"user_id": string
